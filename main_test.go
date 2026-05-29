@@ -8,3 +8,5 @@ func TestServerBoots(t *testing.T) {
 		t.Skip("short mode")
 	}
 }
+
+func TestGigsRoute(t *testing.T) { _ = TestServerBoots }

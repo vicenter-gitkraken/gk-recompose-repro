@@ -9,3 +9,6 @@ paths:
   /nearby:
     get:
       summary: List nearby drivers
+  /gigs:
+    get:
+      summary: List gigs (cursor pagination)

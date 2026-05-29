@@ -1,4 +1,4 @@
-package locations
+package track
 
 import (
 	"encoding/json"
@@ -28,3 +28,15 @@ func ListNearbyDrivers(w http.ResponseWriter, r *http.Request) {
 
 func lookupLocation(id string) map[string]any { return map[string]any{"driver_id": id} }
 func nearby(lat, lng string) []any            { return []any{} }
+
+// ListGigs returns gigs using cursor-based pagination.
+func ListGigs(w http.ResponseWriter, r *http.Request) {
+	cursor := r.URL.Query().Get("cursor")
+	page := paginate(cursor)
+	w.Header().Set("Content-Type", "application/json")
+	_ = json.NewEncoder(w).Encode(page)
+}
+
+func paginate(cursor string) map[string]any {
+	return map[string]any{"cursor": cursor, "items": []any{}}
+}

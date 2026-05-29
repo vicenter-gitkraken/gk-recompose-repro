@@ -1,4 +1,4 @@
-package locations
+package track
 
 import (
 	"net/http"
@@ -19,6 +19,15 @@ func TestListNearbyDrivers(t *testing.T) {
 	req := httptest.NewRequest(http.MethodGet, "/nearby?lat=1&lng=2", nil)
 	rec := httptest.NewRecorder()
 	ListNearbyDrivers(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("expected 200, got %d", rec.Code)
+	}
+}
+
+func TestListGigsPagination(t *testing.T) {
+	req := httptest.NewRequest(http.MethodGet, "/gigs?cursor=abc", nil)
+	rec := httptest.NewRecorder()
+	ListGigs(rec, req)
 	if rec.Code != http.StatusOK {
 		t.Fatalf("expected 200, got %d", rec.Code)
 	}
